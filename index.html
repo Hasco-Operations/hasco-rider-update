@@ -29,6 +29,14 @@ main{max-width:1240px;margin:0 auto;padding:16px}
 .hx .ringbox{position:relative;flex:0 0 auto;text-align:center;font-size:13px;color:#d5deeb}
 .hx .ring{position:relative;width:148px;height:148px;margin:0 auto 6px}
 .hx .ringn{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:36px;font-weight:800;letter-spacing:-.03em;color:#fff}
+.hx .clock{position:relative;flex:0 0 auto;text-align:center;background:#1c2940;border-radius:18px;padding:16px 20px;color:#d5deeb;font-size:13px}
+.hx .ctime{display:flex;align-items:baseline;justify-content:center;font-size:38px;line-height:1.1;font-weight:800;letter-spacing:-.02em;color:#fff;font-variant-numeric:tabular-nums}
+.hx .ctime span{min-width:1.2em;text-align:center}
+.hx .ctime i{font-style:normal;color:var(--sun);width:.4em;text-align:center}
+.hx .ctime .csec{color:var(--sun)}
+.hx .ctime small{font-size:14px;font-weight:700;letter-spacing:0;margin-left:6px;color:var(--sun)}
+.hx .cbar{height:4px;border-radius:9px;background:#0d1626;margin:10px 0 9px;overflow:hidden}
+.hx .cbar b{display:block;height:100%;border-radius:9px;background:var(--sun)}
 .hx .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(148px,1fr));gap:12px}
 .hx .k{appearance:none;border:0;text-align:left;font:inherit;cursor:pointer;border-radius:16px;padding:16px;min-width:0;color:#fff;background:var(--b);display:block}
 .hx .k:focus-visible{outline:3px solid var(--color-fg);outline-offset:2px}
@@ -65,7 +73,7 @@ main{max-width:1240px;margin:0 auto;padding:16px}
 .hx h1 em{white-space:nowrap}
 @container (max-width:700px){.hx .route{display:none}}
 @container (max-width:479px){.hx .kpis{grid-template-columns:1fr 1fr}.hx .k:first-child{grid-column:1/-1}}
-@media (max-width:520px){.hx .hero{padding:22px 18px}.hx .card{padding:16px}.hx .ringbox{margin:0 auto}}
+@media (max-width:520px){.hx .hero{padding:22px 18px}.hx .card{padding:16px}.hx .ringbox,.hx .clock{margin:0 auto}}
 </style>
 <div class="hx">
 <header class="hero" id="hero">
@@ -76,6 +84,7 @@ main{max-width:1240px;margin:0 auto;padding:16px}
 <p class="lead" id="lead">On <span data-draw="d1">—</span>, <b data-draw="s_absent" data-source="summary" data-field="absent" data-row="0">—</b> riders were absent and <b data-draw="s_late" data-source="summary" data-field="late" data-row="0">—</b> came late. Riders are holding SAR <b data-draw="s_cod" data-source="summary" data-field="cod" data-row="0">—</b> in COD.</p>
 <div class="fresh" id="fresh"><span class="chip">Attendance copied <span data-draw="f_att">—</span></span><span class="chip">COD copied <span data-draw="f_cod">—</span></span></div>
 </div>
+<div class="clock" id="clock"><div data-draw="clock"></div><div>Riyadh time</div></div>
 <div class="ringbox" id="ontime" data-embeddable><div class="ring"><div data-draw="ring" data-source="summary"></div><div class="ringn"><span data-draw="s_rate" data-source="summary" data-field="rate" data-row="0">—</span>%</div></div>on time, of <span data-draw="s_due" data-source="summary" data-field="due" data-row="0">—</span> on shift</div>
 </header>
 <section class="kpis" id="kpis" aria-label="Headline numbers. Press one to filter the rider list.">
@@ -182,6 +191,19 @@ dash.draw('codbars',(el)=>{
   r.on('pointermove',(e,d)=>tip.on(e,d.name+' ('+d.id+'): SAR '+money(d.cod))).on('pointerleave',tip.off);
 });
 const mk=(t,c,s)=>{const e=document.createElement(t);if(c)e.className=c;if(s!=null)e.textContent=s;return e;};
+const clk=new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Riyadh',hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23',weekday:'long',day:'numeric',month:'short',year:'numeric'});
+dash.draw('clock',{
+  mount:(el)=>{
+    const t=mk('div','ctime'),h=mk('span'),m=mk('span'),s=mk('span','csec'),a=mk('small'),bar=mk('div','cbar'),fill=mk('b'),day=mk('div');
+    t.append(h,mk('i','',':'),m,mk('i','',':'),s,a);bar.append(fill);el.append(t,bar,day);
+    const o={};
+    o.tick=()=>{const p={};for(const x of clk.formatToParts(new Date()))p[x.type]=x.value;
+      const H=Number(p.hour);h.textContent=String(H%12||12).padStart(2,'0');m.textContent=p.minute;s.textContent=p.second;a.textContent=H<12?'AM':'PM';
+      fill.style.width=(Number(p.second)/59*100)+'%';day.textContent=p.weekday+', '+p.day+' '+p.month+' '+p.year;
+      o.t=setTimeout(o.tick,1000-Date.now()%1000+5);};
+    o.tick();return o;},
+  update:()=>{},
+  unmount:(el,o)=>clearTimeout(o.t)});
 dash.draw('ring',(el)=>{
   const g=dash.data('summary');el.replaceChildren();if(g.status!=='ok'||!g.data[0])return;
   const v=g.data[0].rate/100,arc=d3.arc().innerRadius(58).outerRadius(74).cornerRadius(8);
