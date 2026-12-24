@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>HASCO x Noon Min Rider Update</title>
+
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<style>
+:root{color-scheme:light dark;--color-fg:light-dark(#1b1f27,#eef1f6);--color-fg-muted:light-dark(#5d6778,#9aa6b8);--color-bg:light-dark(#fafafa,#0a0f18);--color-panel:light-dark(#fff,#141b28);--color-border-line:light-dark(#e2e6ec,#273145);--color-bad:light-dark(#c01f42,#ff8ba0);--cds-text-secondary:var(--color-fg-muted);--cds-chart-grid:light-dark(#e8eaee,#273145);--cds-surface-popover:var(--color-panel);--cds-border:var(--color-border-line);--cds-shadow-popover:0 4px 14px #0003;--font-anthropic-sans:Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+body{margin:0;background:var(--color-bg);color:var(--color-fg);font:16px/1.5 var(--font-anthropic-sans)}
+main{max-width:1240px;margin:0 auto;padding:16px}
+.dash-select{font:inherit;font-size:14px;min-height:40px;padding:0 12px;border-radius:99px;border:1px solid var(--color-border-line);background:var(--color-bg);color:var(--color-fg)}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body><main>
+<style>
+.hx{--on:#14a05a;--late:#f08c00;--abs:#e03153;--early:#3b82f6;--off:#94a3b8;--sun:#ffd91a;--ink:#0d1626;font-family:var(--font-anthropic-sans);color:var(--color-fg);display:grid;gap:18px}
+.hx *{box-sizing:border-box}
+.hx p{margin:0}
+.hx h2{font-size:18px;font-weight:700;letter-spacing:-.01em;margin:0}
+.hx .mut{color:var(--color-fg-muted);font-size:13px;margin-top:3px}
+.hx .hero{position:relative;overflow:hidden;background:var(--ink);color:#fff;border-radius:20px;padding:28px;display:flex;flex-wrap:wrap;gap:24px;align-items:center;justify-content:space-between}
+.hx .route{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.hx .ht{position:relative;flex:1 1 320px;min-width:0}
+.hx h1{font-size:clamp(28px,5vw,44px);line-height:1.05;letter-spacing:-.03em;font-weight:800;margin:0;color:#fff;text-wrap:balance}
+.hx h1 em{font-style:normal;color:var(--sun)}
+.hx .by{display:inline-block;margin-top:12px;background:var(--sun);color:#0d1626;border-radius:99px;padding:5px 13px;font-size:13px;font-weight:600}
+.hx .lead{margin-top:14px;font-size:16px;line-height:1.5;color:#d5deeb;max-width:56ch}
+.hx .lead b{color:#fff}
+.hx .fresh{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.hx .chip{display:inline-flex;gap:6px;align-items:center;background:#1c2940;border-radius:99px;padding:6px 12px;font-size:13px;color:#d5deeb}
+.hx .chip .ok{color:#5fe3a1;font-weight:600} .hx .chip .old{color:#ff9aac;font-weight:700}
+.hx .ringbox{position:relative;flex:0 0 auto;text-align:center;font-size:13px;color:#d5deeb}
+.hx .ring{position:relative;width:148px;height:148px;margin:0 auto 6px}
+.hx .ringn{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:36px;font-weight:800;letter-spacing:-.03em;color:#fff}
+.hx .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(148px,1fr));gap:12px}
+.hx .k{appearance:none;border:0;text-align:left;font:inherit;cursor:pointer;border-radius:16px;padding:16px;min-width:0;color:#fff;background:var(--b);display:block}
+.hx .k:focus-visible{outline:3px solid var(--color-fg);outline-offset:2px}
+.hx .k .l{display:block;font-size:13px;font-weight:600}
+.hx .k .n{display:block;font-size:32px;line-height:1.15;font-weight:800;letter-spacing:-.03em;font-variant-numeric:tabular-nums;margin:8px 0 4px}
+.hx .k .f{display:block;font-size:13px}
+.hx .k.d{color:#0d1626}
+.hx .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:18px}
+.hx .card{background:var(--color-panel);border:1px solid var(--color-border-line);border-radius:18px;padding:20px;min-width:0}
+.hx .plot{position:relative;min-height:240px;margin-top:14px}
+.hx .plot text{fill:var(--cds-text-secondary);font-size:12px;font-family:var(--font-anthropic-sans)}
+.hx .plot .v{fill:var(--color-fg);font-weight:600}
+.hx .codp{max-height:300px;overflow-y:auto}
+.hx .tip{position:absolute;pointer-events:none;background:var(--cds-surface-popover);border:1px solid var(--cds-border);box-shadow:var(--cds-shadow-popover);border-radius:8px;padding:6px 10px;font-size:12px;opacity:0;white-space:nowrap;z-index:2}
+.hx .key{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:12px;margin-top:10px}
+.hx .key span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;background:var(--k)}
+.hx .acts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:10px;margin-top:14px}
+.hx .act{border-radius:12px;padding:12px 14px;background:color-mix(in srgb,var(--c) 11%,transparent);min-width:0}
+.hx .act b{display:block;font-size:15px}
+.hx .act i{font-style:normal;font-size:12px;color:var(--color-fg-muted)}
+.hx .why{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}
+.hx .p{display:inline-block;border-radius:99px;padding:3px 9px;font-size:12px;font-weight:600;white-space:nowrap;background:color-mix(in srgb,var(--c) 20%,transparent);color:color-mix(in srgb,var(--c) 50%,var(--color-fg))}
+.hx .c-On{--c:var(--on)} .hx .c-Late{--c:var(--late)} .hx .c-Absent{--c:var(--abs)} .hx .c-Early{--c:var(--early)} .hx .c-Week,.hx .c-Misc,.hx .c-{--c:var(--off)} .hx .c-Cod{--c:#d9a900}
+.hx .ctl{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.hx .ctl input{flex:1 1 170px;min-width:0;padding:9px 14px;border:1px solid var(--color-border-line);border-radius:99px;background:var(--color-bg);color:var(--color-fg);font:inherit;font-size:14px}
+.hx .wrap{overflow:auto;max-height:660px}
+.hx table{border-collapse:collapse;width:100%;font-size:13px;font-variant-numeric:tabular-nums}
+.hx th{position:sticky;top:0;background:var(--color-panel);text-align:left;font-weight:700;font-size:12px;padding:9px 8px;border-bottom:2px solid var(--color-border-line);white-space:nowrap;z-index:1}
+.hx td{padding:7px 8px;border-bottom:1px solid var(--color-border-line);white-space:nowrap}
+.hx tbody tr:hover td{background:color-mix(in srgb,var(--early) 7%,transparent)}
+.hx .nm{font-weight:600} .hx .r{text-align:right}
+.hx .bar{background:linear-gradient(90deg,color-mix(in srgb,var(--sun) 45%,transparent) var(--w),transparent var(--w)) left center/100% 22px no-repeat;font-weight:600}
+.hx{container-type:inline-size}
+.hx h1 em{white-space:nowrap}
+@container (max-width:700px){.hx .route{display:none}}
+@container (max-width:479px){.hx .kpis{grid-template-columns:1fr 1fr}.hx .k:first-child{grid-column:1/-1}}
+@media (max-width:520px){.hx .hero{padding:22px 18px}.hx .card{padding:16px}.hx .ringbox{margin:0 auto}}
+</style>
+<div class="hx">
+<header class="hero" id="hero">
+<svg class="route" viewBox="0 0 900 260" preserveAspectRatio="xMaxYMid slice" aria-hidden="true"><path d="M430 290 C480 190 590 250 640 160 S770 90 800 -30" fill="none" stroke="#ffd91a" stroke-opacity=".3" stroke-width="3" stroke-dasharray="2 12" stroke-linecap="round"/><path d="M560 300 C620 220 760 260 920 150" fill="none" stroke="#3b82f6" stroke-opacity=".35" stroke-width="3" stroke-dasharray="2 12" stroke-linecap="round"/></svg>
+<div class="ht">
+<h1 id="title">HASCO <em>x Noon Min</em> Rider Update</h1>
+<p class="by" id="by">Updated by <b>HASCO Operations</b></p>
+<p class="lead" id="lead">On <span data-draw="d1">—</span>, <b data-draw="s_absent" data-source="summary" data-field="absent" data-row="0">—</b> riders were absent and <b data-draw="s_late" data-source="summary" data-field="late" data-row="0">—</b> came late. Riders are holding SAR <b data-draw="s_cod" data-source="summary" data-field="cod" data-row="0">—</b> in COD.</p>
+<div class="fresh" id="fresh"><span class="chip">Attendance copied <span data-draw="f_att">—</span></span><span class="chip">COD copied <span data-draw="f_cod">—</span></span></div>
+</div>
+<div class="ringbox" id="ontime" data-embeddable><div class="ring"><div data-draw="ring" data-source="summary"></div><div class="ringn"><span data-draw="s_rate" data-source="summary" data-field="rate" data-row="0">—</span>%</div></div>on time, of <span data-draw="s_due" data-source="summary" data-field="due" data-row="0">—</span> on shift</div>
+</header>
+<section class="kpis" id="kpis" aria-label="Headline numbers. Press one to filter the rider list.">
+<button type="button" class="k d" style="--b:#ffd91a" data-f="cod" id="k-cod"><span class="l">COD held (SAR)</span><span class="n" data-draw="s_cod" data-source="summary" data-field="cod" data-row="0">—</span><span class="f"><span data-draw="s_holders" data-source="summary" data-field="holders" data-row="0">—</span> riders</span></button>
+<button type="button" class="k" style="--b:#0b7f49" data-f="on" id="k-on"><span class="l">On time</span><span class="n" data-draw="s_on" data-source="summary" data-field="on" data-row="0">—</span><span class="f">of <span data-draw="s_riders" data-source="summary" data-field="riders" data-row="0">—</span> riders</span></button>
+<button type="button" class="k d" style="--b:#ff9f2e" data-f="late" id="k-late"><span class="l">Late</span><span class="n" data-draw="s_late" data-source="summary" data-field="late" data-row="0">—</span><span class="f">by 15 min or more</span></button>
+<button type="button" class="k" style="--b:#cf2347" data-f="absent" id="k-abs"><span class="l">Absent</span><span class="n" data-draw="s_absent" data-source="summary" data-field="absent" data-row="0">—</span><span class="f"><span data-draw="s_off" data-source="summary" data-field="off" data-row="0">—</span> on week off</span></button>
+<button type="button" class="k" style="--b:#1f63d8" data-f="today" id="k-today"><span class="l">Today, <span data-draw="today">—</span></span><span class="n" data-draw="s_today" data-source="summary" data-field="today" data-row="0">—</span><span class="f">riders with a status</span></button>
+</section>
+<section class="card" id="action" data-embeddable data-source="riders"><h2>Follow up first</h2><p class="mut">Late or absent on <span data-draw="d1">—</span>, or holding more than SAR <span data-draw="codlimit">—</span> in COD.</p><div class="acts" data-draw="acts"></div></section>
+<section class="two">
+<div class="card" id="week" data-embeddable data-source="days"><h2>Attendance, last 7 days</h2><p class="mut">Riders by status each day</p>
+<div class="key"><span style="--k:var(--on)">On time</span><span style="--k:var(--late)">Late</span><span style="--k:var(--abs)">Absent</span><span style="--k:var(--early)">Early</span><span style="--k:var(--off)">Week off or misc</span></div>
+<div class="plot" data-draw="week"></div></div>
+<div class="card" id="codchart" data-embeddable data-source="riders"><h2>COD by rider</h2><p class="mut">SAR, highest first. Top 3 in orange.</p><div class="plot codp" data-draw="codbars"></div></div>
+</section>
+<section class="card" id="riders">
+<h2>All riders</h2><p class="mut">D-1 is the latest finished day. On-time % is Noon’s own figure.</p>
+<div class="ctl"><input type="search" class="q" aria-label="Search rider" placeholder="Search name or ID">
+<select class="dash-select flt" aria-label="Show"><option value="">All riders</option><option value="need">Needs follow-up</option><option value="on">On time on D-1</option><option value="absent">Absent on D-1</option><option value="late">Late on D-1</option><option value="abs7">Absent 2+ days in 7</option><option value="today">Has status today</option><option value="cod">Holding COD</option></select>
+<select class="dash-select srt" aria-label="Sort"><option value="cod">Highest COD</option><option value="pct">Lowest on-time %</option><option value="abs">Most absences</option><option value="name">Name</option></select></div>
+<div class="wrap"><table data-source="riders" data-row-key="id"><thead><tr><th data-field="id">ID</th><th data-field="name">Name</th><th data-field="cod" class="r">COD (SAR)</th><th data-field="today">Today</th><th data-field="d1">D-1</th><th data-field="d2">D-2</th><th data-field="d3">D-3</th><th data-field="d4">D-4</th><th data-field="d5">D-5</th><th data-field="d6">D-6</th><th data-field="d7">D-7</th><th data-field="pct" class="r">On-time %</th></tr></thead><tbody data-draw="rows"></tbody></table></div>
+<p class="mut"><span data-draw="count">—</span> riders shown</p>
+</section>
+</div>
+</main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
+<script type="application/json" id="data">{"attendance": {"checked_at": "2026-12-24T00:16:45Z", "d1_date": "2026-12-23", "riders": 41, "text": "117105|Md Emon Rikabder|Week Off,On Time,On Time,On Time,On Time,On Time,On Time|95.8|-|-\n117108|Shek Jewel Khan|On Time,On Time,Late 15-30 mins,On Time,On Time,Week Off,On Time|88.0|-|-\n117110|Md Polash Molla|On Time,On Time,On Time,On Time,On Time,On Time,On Time|92.0|-|-\n117124|Mohammad Roni|Misc,Absent,Absent,Absent,Absent,On Time,Week Off|70.8|-|-\n117125|Md Hasnat Hossen|On Time,Late 60+ mins,Week Off,On Time,On Time,On Time,On Time|84.0|-|-\n119837|Jahid Islam|Absent,Absent,On Time,Late 15-30 mins,On Time,Absent,Absent|58.3|-|-\n119988|Alamin Khan|Early 15-30 mins,On Time,On Time,On Time,On Time,On Time,Week Off|64.0|-|-\n120039|Md Main Uddin Sujon|On Time,On Time,On Time,On Time,Week Off,On Time,On Time|84.0|-|-\n120685|Mahboob Alam|On Time,On Time,Early 15-30 mins,Week Off,On Time,On Time,On Time|96.0|-|-\n120687|Md Aref Hossen|On Time,On Time,Late 60+ mins,Week Off,Early 60+ mins,Early 60+ mins,Early 60+ mins|57.7|-|-\n121676|Al Amin|On Time,Week Off,On Time,On Time,On Time,On Time,On Time|76.0|-|-\n121686|Md Shuvo Mia|Week Off,Week Off,On Time,On Time,On Time,On Time,On Time|83.3|-|-\n122145|Prince Biswas|Week Off,On Time,On Time,On Time,Late 60+ mins,Week Off,On Time|66.7|-|-\n122147|Ashikur Rahman|On Time,Late 60+ mins,Late 45-60 mins,On Time,On Time,Week Off,On Time|52.0|-|-\n122148|Md Ferdaus|On Time,Late 45-60 mins,On Time,On Time,Late 60+ mins,On Time,On Time|68.0|-|-\n122704|Md Sagor|On Time,On Time,Late 45-60 mins,On Time,Week Off,Late 45-60 mins,Early 60+ mins|40.0|-|-\n123692|Iqbal Hossain|On Time,On Time,On Time,On Time,Early 45-60 mins,On Time,On Time|76.0|-|-\n123694|Ismail Hossain|On Time,On Time,On Time,Week Off,On Time,On Time,On Time|92.0|-|-\n123709|Md Rakib|Week Off,On Time,On Time,On Time,Week Off,On Time,On Time|70.8|-|-\n123929|Md Rimon|On Time,Week Off,On Time,On Time,On Time,On Time,On Time|52.0|-|-\n124075|Mustafijur Rahman|Early 60+ mins,On Time,On Time,On Time,On Time,On Time,Week Off|66.7|-|-\n124171|Md Naim|On Time,On Time,On Time,On Time,On Time,On Time,Week Off|100.0|-|-\n125261|Imran Shakh|On Time,On Time,On Time,On Time,On Time,On Time,Week Off|92.0|-|-\n126111|Md Radoan Mia|Misc,Absent,Absent,Week Off,On Time,On Time,Absent|58.3|-|-\n126112|Easin Arafat|On Time,Late 60+ mins,Week Off,On Time,On Time,On Time,Absent|68.0|-|-\n126118|Md Balayet Hossain|On Time,On Time,On Time,Absent,On Time,On Time,On Time|84.0|-|-\n126682|Jakaria Howlader|Week Off,On Time,On Time,On Time,On Time,On Time,Absent|79.2|-|-\n126830|Kamal Hossain|Week Off,Late 60+ mins,Late 15-30 mins,On Time,On Time,On Time,On Time|75.0|-|-\n128537|Arham Tariq Mahmood|On Time,On Time,Week Off,On Time,On Time,On Time,On Time|84.0|-|-\n128898|Md Ashik Akon|On Time,On Time,On Time,On Time,Week Off,On Time,On Time|96.0|-|-\n129262|Md Shesher|On Time,On Time,On Time,On Time,On Time,On Time,On Time|92.0|-|-\n130561|Md Rakib Hasan|On Time,On Time,Week Off,On Time,On Time,On Time,On Time|56.0|-|-\n132508|Faruk Hosen|Week Off,On Time,On Time,Late 45-60 mins,Week Off,On Time,On Time|44.0|-|-\n132509|Hosne Mobarak|On Time,On Time,On Time,Early 45-60 mins,On Time,On Time,On Time|72.0|-|-\n135120|Md Imran Hosen|On Time,On Time,On Time,Absent,Absent,On Time,On Time|68.0|-|-\n145044|Md Bellal Hossain Nayon|On Time,On Time,On Time,On Time,Misc,Misc,Misc|100.0|-|-\n145045|Md Akbor Hosen Molla|On Time,On Time,On Time,On Time,Misc,Misc,Misc|100.0|-|-\n145050|Md Ashaduzzaman Nur|On Time,On Time,On Time,On Time,Misc,Misc,Misc|100.0|-|-\n145052|Akash Sutrodhor|Week Off,On Time,On Time,On Time,Misc,Misc,Misc|100.0|-|-\n145225|Habib Ur Rahman|On Time,On Time,On Time,Misc,Misc,Misc,Misc|100.0|-|-\n145366|Nazmul Hossain|Absent,Misc,Misc,Misc,Misc,Misc,Misc|0.0|-|-", "today_date": "2026-12-24"}, "cod": {"checked_at": "2026-12-24T00:15:43Z", "riders": 23, "text": "132509|Hosne Mobarak|Active|358.8\n126118|Md Balayet Hossain|Active|240.85\n128898|Md Ashik Akon|Active|240.73\n123694|Ismail Hossain|Active|238.04\n117125|Md Hasnat Hossen|Active|188.91\n121676|Al Amin|Active|145.05\n123692|Iqbal Hossain|Active|140.83\n120685|Mahboob Alam|Active|139.81\n123709|Md Rakib|Active|138\n129262|Md Shesher|Active|73.75\n122148|Md Ferdaus|Active|72.51\n125261|Imran Shakh|Active|57.39\n120687|Md Aref Hossen|Active|57.17\n119988|Alamin Khan|Active|55.35\n117110|Md Polash Molla|Active|53.57\n145044|Md Bellal Hossain Nayon|Active|51.91\n120039|Md Main Uddin Sujon|Active|42.17\n145225|Habib Ur Rahman|Active|39.12\n124171|Md Naim|Active|38.26\n145050|Md Ashaduzzaman Nur|Active|37.39\n117108|Shek Jewel Khan|Active|18.88\n122147|Ashikur Rahman|Active|4.14\n123929|Md Rimon|Active|2.84"}}</script>
+<script>{
+const S=JSON.parse(document.getElementById('data').textContent),C={},cache={},Q=new Map();
+const run=(n)=>{const f=Q.get(n);document.querySelectorAll('[data-draw="'+n+'"]').forEach((e)=>{
+  if(typeof f==='function')f(e);else{if(!e._m)e._m=f.mount(e);f.update(e,e._m);}});};
+const dash={calc:(i,o)=>{C[i]=o;},data:(i)=>({status:'ok',data:S[i]?[S[i]]:(cache[i]??=C[i].fn(...C[i].inputs.map((k)=>dash.data(k).data)))}),draw:(n,f)=>{if(f)Q.set(n,f);else run(n);}};
+
+dash.calc('riders',{title:'Riders with attendance and COD',description:'Attendance rows joined to COD balance by rider ID',inputs:['attendance','cod'],fn:(attendance,cod)=>{
+  const lines=(t)=>String((t[0]||{}).text||'').split('\n').filter(Boolean).map((l)=>l.split('|').map((x)=>x.trim()));
+  const by=new Map();
+  for(const [id,name,days,pct,sched,status] of lines(attendance)){
+    const d=(days||'').split(',').map((x)=>x.trim());
+    const o={id,name,cod:0,today:status&&status!=='-'?status:'',sched:sched&&sched!=='-'?sched:'',pct:pct===''||pct==null?null:Number(pct)};
+    for(let i=0;i<7;i++)o['d'+(i+1)]=d[i]||'-';
+    o.abs=d.filter((x)=>x==='Absent').length;o.lateDays=d.filter((x)=>x.startsWith('Late')).length;
+    by.set(id,o);
+  }
+  for(const [id,name,,bal] of lines(cod)){
+    if(!by.has(id)){const o={id,name,today:'',sched:'',pct:null,abs:0,lateDays:0};for(let i=1;i<8;i++)o['d'+i]='-';by.set(id,o);}
+    by.get(id).cod=Number(bal)||0;
+  }
+  return [...by.values()];
+}});
+const COD_LIMIT=200;
+dash.calc('days',{title:'Riders by status per day',description:'Count of riders in each status, day by day',inputs:['riders','attendance'],fn:(riders,attendance)=>{
+  const base=Date.parse(((attendance[0]||{}).d1_date||'')+'T00:00:00Z');
+  return [7,6,5,4,3,2,1].map((n)=>{
+    const c=(p)=>riders.filter((r)=>String(r['d'+n]).startsWith(p)).length;
+    return {day:isNaN(base)?'D-'+n:new Date(base-(n-1)*864e5).toISOString().slice(0,10),on:c('On'),late:c('Late'),absent:c('Absent'),early:c('Early'),off:c('Week')+c('Misc')};
+  });
+}});
+dash.calc('summary',{title:'Headline numbers',description:'Totals over all riders for the latest finished day, and COD now',inputs:['riders','attendance'],fn:(riders,attendance)=>{
+  const c=(p)=>riders.filter((r)=>String(r.d1).startsWith(p)).length;
+  const on=c('On'),due=on+c('Late')+c('Early')+c('Absent');
+  return [{rate:due?Math.round(on/due*100):0,due,early:c('Early'),cod:Math.round(riders.reduce((s,r)=>s+(r.cod||0),0)*100)/100,holders:riders.filter((r)=>r.cod>0).length,riders:riders.filter((r)=>r.d1!=='-').length,on,late:c('Late'),absent:c('Absent'),off:c('Week'),today:riders.filter((r)=>r.today).length}];
+}});
+const money=d3.format(',.2f');
+for(const k of ['cod','holders','riders','on','late','absent','off','today','rate','due'])dash.draw('s_'+k,(el)=>{
+  const g=dash.data('summary');el.textContent=g.status==='ok'&&g.data[0]?(k==='cod'?money(g.data[0][k]):String(g.data[0][k])):'—';});
+const day=(s)=>{const t=new Date(s+'T00:00:00Z');return isNaN(t)?'—':d3.utcFormat('%-d %b')(t);};
+const first=(id)=>{const g=dash.data(id);return g.status==='ok'?g.data[0]:null;};
+dash.draw('d1',(el)=>{const r=first('attendance');el.textContent=r?day(r.d1_date):'—';});
+dash.draw('today',(el)=>{const r=first('attendance');el.textContent=r?day(r.today_date):'—';});
+for(const [n,id] of [['f_att','attendance'],['f_cod','cod']])dash.draw(n,{
+  mount:(el)=>{const o={r:null};o.show=()=>{
+    const t=o.r?Date.parse(o.r.checked_at):NaN;if(isNaN(t)){el.textContent='—';return;}
+    const m=Math.max(0,Math.round((Date.now()-t)/6e4));
+    const ago=m<60?m+' min ago':m<2880?Math.floor(m/60)+' h '+(m%60)+' min ago':Math.floor(m/1440)+' days ago';
+    el.textContent=ago+(m>180?' (out of date)':'');el.className=m>180?'old':'ok';};
+    o.t=setInterval(o.show,30000);return o;},
+  update:(el,o)=>{o.r=first(id);o.show();},
+  unmount:(el,o)=>clearInterval(o.t)});
+const tipFor=(el)=>{const t=d3.select(el).append('div').attr('class','tip');return{on:(e,s)=>{t.text(s).style('opacity',1);const b=el.getBoundingClientRect(),w=t.node().offsetWidth;t.style('left',Math.max(0,Math.min(e.clientX-b.left+10,el.clientWidth-w))+'px').style('top',(e.clientY-b.top+el.scrollTop+12)+'px');},off:()=>t.style('opacity',0)};};
+const wait=(el,g)=>{if(g.status==='ok')return false;el.textContent=g.status==='error'?'This chart could not load.':'';return true;};
+dash.draw('week',(el)=>{
+  const g=dash.data('days');el.replaceChildren();if(wait(el,g))return;
+  const W=el.clientWidth,H=240,m={t:8,r:4,b:22,l:26},keys=['on','late','absent','early','off'];
+  const col={on:'var(--on)',late:'var(--late)',absent:'var(--abs)',early:'var(--early)',off:'var(--off)'},nm={on:'On time',late:'Late',absent:'Absent',early:'Early',off:'Week off or misc'};
+  const x=d3.scaleBand(g.data.map((d)=>d.day),[m.l,W-m.r]).padding(.25),y=d3.scaleLinear([0,d3.max(g.data,(d)=>d3.sum(keys,(k)=>d[k]))||1],[H-m.b,m.t]);
+  const s=d3.select(el).append('svg').attr('width',W).attr('height',H).attr('role','img').attr('aria-label','Stacked bars of riders by attendance status for the last 7 days');
+  const tip=tipFor(el);
+  for(const v of y.ticks(4)){s.append('line').attr('x1',m.l).attr('x2',W-m.r).attr('y1',y(v)).attr('y2',y(v)).style('stroke','var(--cds-chart-grid)');s.append('text').attr('x',m.l-5).attr('y',y(v)+4).attr('text-anchor','end').text(v);}
+  for(const ser of d3.stack().keys(keys)(g.data))s.append('g').style('fill',col[ser.key]).selectAll('rect').data(ser).join('rect').attr('x',(d)=>x(d.data.day)).attr('rx',2).attr('width',x.bandwidth()).attr('y',(d)=>y(d[1])).attr('height',(d)=>Math.max(0,y(d[0])-y(d[1])-1)).on('pointermove',(e,d)=>tip.on(e,day(d.data.day)+': '+nm[ser.key]+' '+d.data[ser.key])).on('pointerleave',tip.off);
+  s.append('g').selectAll('text').data(g.data).join('text').attr('x',(d)=>x(d.day)+x.bandwidth()/2).attr('y',H-6).attr('text-anchor','middle').text((d)=>W<330?day(d.day).split(' ')[0]:day(d.day));
+});
+dash.draw('codbars',(el)=>{
+  const g=dash.data('riders');el.replaceChildren();if(wait(el,g))return;
+  const a=g.data.filter((d)=>d.cod>0).sort((p,q)=>q.cod-p.cod);if(!a.length){el.textContent='No rider is holding COD.';return;}
+  const W=el.clientWidth,h=22,s=d3.select(el).append('svg').attr('width',W).attr('height',a.length*h).attr('role','img').attr('aria-label','Bars of COD held by each rider, highest first'),tip=tipFor(el);
+  const r=s.selectAll('g').data(a).join('g').attr('transform',(d,i)=>'translate(0,'+i*h+')');
+  const lim=W*.42;
+  const t=r.append('text').attr('y',15).text((d)=>d.name);
+  t.each(function(d){let n=d.name;while(n.length>3&&this.getComputedTextLength()>lim){n=n.slice(0,-1);this.textContent=n+'…';}});
+  const x0=Math.ceil(d3.max(t.nodes(),(n)=>n.getComputedTextLength()))+8,x=d3.scaleLinear([0,a[0].cod],[0,Math.max(20,W-x0-62)]);
+  r.append('rect').attr('x',x0).attr('y',4).attr('height',h-8).attr('rx',2).attr('width',(d)=>Math.max(1,x(d.cod))).style('fill',(d,i)=>i<3?'var(--late)':'var(--early)');
+  r.append('text').attr('class','v').attr('x',(d)=>x0+x(d.cod)+5).attr('y',15).text((d)=>money(d.cod));
+  r.on('pointermove',(e,d)=>tip.on(e,d.name+' ('+d.id+'): SAR '+money(d.cod))).on('pointerleave',tip.off);
+});
+const mk=(t,c,s)=>{const e=document.createElement(t);if(c)e.className=c;if(s!=null)e.textContent=s;return e;};
+dash.draw('ring',(el)=>{
+  const g=dash.data('summary');el.replaceChildren();if(g.status!=='ok'||!g.data[0])return;
+  const v=g.data[0].rate/100,arc=d3.arc().innerRadius(58).outerRadius(74).cornerRadius(8);
+  const s=d3.select(el).append('svg').attr('width',148).attr('height',148).attr('role','img').attr('aria-label','On time rate for the latest day').append('g').attr('transform','translate(74,74)');
+  s.append('path').attr('d',arc({startAngle:0,endAngle:2*Math.PI})).style('fill','#1c2940');
+  if(v>0)s.append('path').attr('d',arc({startAngle:0,endAngle:2*Math.PI*v})).style('fill','var(--sun)');
+});
+dash.draw('codlimit',(el)=>{el.textContent=COD_LIMIT;});
+const needs=(r)=>r.d1==='Absent'||r.d1.startsWith('Late')||r.cod>COD_LIMIT;
+dash.draw('acts',(el)=>{
+  const g=dash.data('riders');el.replaceChildren();if(g.status!=='ok'){el.textContent=g.status==='error'?'This list could not load.':'';return;}
+  const out=g.data.filter(needs).sort((a,b)=>((b.d1==='Absent')-(a.d1==='Absent'))||(b.d1.startsWith('Late')-a.d1.startsWith('Late'))||b.cod-a.cod);
+  if(!out.length){el.textContent='Nobody needs a follow-up right now.';return;}
+  for(const r of out){
+    const w=[];
+    if(r.d1==='Absent')w.push(['Absent','Absent']);
+    if(r.d1.startsWith('Late'))w.push(['Late',r.d1.replace(' mins',' min')]);
+    if(r.cod>COD_LIMIT)w.push(['Cod','SAR '+money(r.cod)+' COD']);
+    if(r.abs>1)w.push(['Absent',r.abs+' absent days in 7']);
+    const c=mk('div','act c-'+w[0][0]);c.append(mk('b','',r.name),mk('i','','ID '+r.id));
+    const y=mk('div','why');for(const [k,s] of w)y.append(mk('span','p c-'+k,s));
+    c.append(y);el.append(c);
+  }
+});
+const ui={q:'',f:'',s:'cod'};
+const pick=(a)=>{
+  const q=ui.q.trim().toLowerCase();
+  return a.filter((r)=>(!q||(r.id+' '+r.name).toLowerCase().includes(q))&&(ui.f===''||(ui.f==='absent'&&r.d1==='Absent')||(ui.f==='late'&&r.d1.startsWith('Late'))||(ui.f==='need'&&needs(r))||(ui.f==='abs7'&&r.abs>1)||(ui.f==='cod'&&r.cod>0)||(ui.f==='on'&&r.d1.startsWith('On'))||(ui.f==='today'&&r.today)))
+  .sort((p,q2)=>ui.s==='name'?p.name.localeCompare(q2.name):ui.s==='pct'?(p.pct??999)-(q2.pct??999):ui.s==='abs'?q2.abs-p.abs||q2.cod-p.cod:q2.cod-p.cod||p.name.localeCompare(q2.name));
+};
+dash.draw('rows',(el)=>{
+  const g=dash.data('riders');el.replaceChildren();if(g.status!=='ok')return;
+  const top=d3.max(g.data,(r)=>r.cod)||1;
+  for(const r of pick(g.data)){
+    const tr=document.createElement('tr');tr.dataset.key=r.id;
+    const td=(t,c)=>{const e=document.createElement('td');e.textContent=t;if(c)e.className=c;tr.append(e);return e;};
+    const pill=(v)=>{const e=td('');e.append(mk('span','p c-'+v.split(' ')[0].replace('-',''),v.replace(' mins',' min')));};
+    td(r.id);td(r.name,'nm');td(money(r.cod),'r bar').style.setProperty('--w',(r.cod/top*100)+'%');pill(r.today||'—');
+    for(let i=1;i<8;i++)pill(r['d'+i]);
+    td(r.pct==null?'—':r.pct.toFixed(1)+'%','r');el.append(tr);
+  }
+});
+dash.draw('count',(el)=>{const g=dash.data('riders');el.textContent=g.status==='ok'?pick(g.data).length:'—';});
+const redo=()=>{dash.draw('rows');dash.draw('count');};
+document.querySelectorAll('.hx .q').forEach((e)=>e.addEventListener('input',()=>{ui.q=e.value;redo();}));
+document.querySelectorAll('.hx .flt').forEach((e)=>e.addEventListener('change',()=>{ui.f=e.value;redo();}));
+document.querySelectorAll('.hx .srt').forEach((e)=>e.addEventListener('change',()=>{ui.s=e.value;redo();}));
+document.querySelectorAll('.hx .k').forEach((b)=>b.addEventListener('click',()=>{
+  ui.f=b.dataset.f;document.querySelectorAll('.hx .flt').forEach((e)=>{e.value=ui.f;});redo();
+  document.querySelectorAll('#riders').forEach((e)=>e.scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion: no-preference)').matches?'smooth':'auto'}));
+}));
+
+for(const n of Q.keys())run(n);
+let lastW=0;const ro=new ResizeObserver(()=>{const w=document.querySelector('main').clientWidth;if(w!==lastW){lastW=w;run('week');run('codbars');}});ro.observe(document.querySelector('main'));
+}</script></body></html>
